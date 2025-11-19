@@ -57,7 +57,7 @@ const ColumnContainer = ({
     <div
       ref={setNodeRef}
       style={style}
-      className="bg-column w-sm h-[500px] max-h-[500px] rounded-md flex flex-col"
+      className="bg-column w-xs h-[400px] md:w-sm md:h-[500px] max-h-[500px] rounded-md flex flex-col"
     >
       <div
         {...attributes}

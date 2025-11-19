@@ -33,12 +33,14 @@ const Board = () => {
     };
     setColumns([...columns, columnToAdd]);
   };
+
   const deleteColumn = (id: string | number) => {
     const filteredColumns = columns.filter((col) => col.id !== id);
     setColumns(filteredColumns);
     const newTasks = tasks.filter((task) => task.columnId !== id);
     setTasks(newTasks);
   };
+
   const updateColumn = (id: string | number, title: string) => {
     const newColumns = columns.map((col) => {
       if (col.id !== id) return col;
@@ -55,6 +57,7 @@ const Board = () => {
     };
     setTasks([...tasks, newTask]);
   };
+
   const deleteTask = (id: string | number) => {
     const filteredTasks = tasks.filter((task) => task.id != id);
     setTasks(filteredTasks);
@@ -67,6 +70,7 @@ const Board = () => {
     });
     setTasks(newTasks);
   };
+
   const onDragStart = (event: DragStartEvent) => {
     if (!event.active.data.current) return;
     if (event.active.data.current.type === "Column") {
@@ -76,6 +80,7 @@ const Board = () => {
       setActiveTask(event.active.data.current.task);
     }
   };
+
   const onDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (!over) return;
@@ -93,6 +98,7 @@ const Board = () => {
       return arrayMove(columns, activeColumnIndex, overColumnIndex);
     });
   };
+
   const onDragOver = (event: DragOverEvent) => {
     const { active, over } = event;
     if (!over) return;
@@ -135,7 +141,7 @@ const Board = () => {
   };
 
   return (
-    <div className="m-auto flex min-h-screen w-full items-center overflow-y-hidden overflow-x-auto px-10">
+    <div className="m-auto flex min-h-screen min-w-screen items-center overflow-y-hidden overflow-x-auto px-10">
       <DndContext
         sensors={sensors}
         onDragStart={onDragStart}
@@ -159,14 +165,19 @@ const Board = () => {
               ))}
             </SortableContext>
           </div>
+          {columns.length < 1 && (
+            <h2 className="text-white">
+              Click + icon to add some columns and start
+            </h2>
+          )}
           <button
             onClick={() => {
               createNewColumn();
             }}
-            className="fixed bottom-30 right-40 h-15 min-w-sm cursor-pointer rounded-lg bg-main border-2 border-column p-4 ring-rose-500 hover:ring-2 flex gap-2 items-center"
+            className="flex fixed bottom-4 right-4 md:bottom-30 md:right-40 md:h-15 md:min-w-sm cursor-pointer rounded-lg bg-main border-2 border-column p-4 ring-rose-500 hover:ring-2 gap-2 items-center"
           >
             <CiCirclePlus />
-            Add column
+            <p className="hidden md:block">Add column</p>
           </button>
         </div>
         {createPortal(
